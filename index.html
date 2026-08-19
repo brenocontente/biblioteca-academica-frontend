@@ -3,32 +3,123 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Encontre e organize artigos acadêmicos em um só lugar.">
     <title>Biblioteca Acadêmica</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <h1>Biblioteca Acadêmica</h1>
-        <p>Pesquise e salve artigos acadêmicos.</p>
+    <header class="cabecalho">
+        <div class="container cabecalho-conteudo">
+            <a class="marca" href="#inicio" aria-label="Biblioteca Acadêmica - início">
+                <span class="marca-icone">BA</span>
+                <span class="marca-texto">Biblioteca <strong>Acadêmica</strong></span>
+            </a>
+
+            <nav class="navegacao" aria-label="Navegação principal">
+                <a class="link-ativo" href="#inicio">Explorar</a>
+                <a href="#salvos">Artigos salvos</a>
+                <a href="#sobre">Sobre o projeto</a>
+            </nav>
+
+            <a class="botao-contorno" href="#salvos">Minha biblioteca</a>
+        </div>
     </header>
 
-    <main>
-        <section class="pesquisa">
-            <h2>Pesquisar artigos</h2>
-
-            <form>
-                <label for="termo-pesquisa">Digite um assunto</label>
-                <div class="campo-pesquisa">
-                    <input type="text" id="termo-pesquisa" placeholder="Ex.: tecnologia, educação...">
-                    <button type="submit">Pesquisar</button>
+    <main id="inicio">
+        <section class="hero">
+            <div class="container hero-conteudo">
+                <div class="hero-texto">
+                    <p class="etiqueta"><span></span> Pesquisa mais simples</p>
+                    <h1>Descubra ideias que<br><em>movem o conhecimento.</em></h1>
+                    <p class="hero-descricao">Pesquise artigos acadêmicos, encontre novas referências e organize os conteúdos mais importantes para seus estudos.</p>
+                    <a class="botao-principal" href="#pesquisa">Começar uma pesquisa <span aria-hidden="true">→</span></a>
                 </div>
-            </form>
+                <div class="hero-ilustracao" aria-hidden="true">
+                    <div class="circulo circulo-grande"></div>
+                    <div class="circulo circulo-medio"></div>
+                    <div class="cartao-flutuante cartao-cima">✦ <span>Pesquisa</span></div>
+                    <div class="cartao-flutuante cartao-baixo"><strong>+ 1.200</strong><span>referências</span></div>
+                    <div class="livro">⌑</div>
+                </div>
+            </div>
         </section>
 
-        <section class="artigos">
-            <h2>Artigos salvos</h2>
-            <p class="mensagem-vazia">Nenhum artigo salvo ainda.</p>
+        <section id="pesquisa" class="container area-pesquisa" aria-labelledby="titulo-pesquisa">
+            <div class="cabecalho-secao">
+                <div>
+                    <p class="texto-acento">Explore o acervo</p>
+                    <h2 id="titulo-pesquisa">O que você quer estudar?</h2>
+                </div>
+                <p class="texto-ajuda">Busque por tema, palavra-chave ou assunto.</p>
+            </div>
+
+            <div class="painel-pesquisa">
+                <label for="termo-pesquisa">Pesquisar artigos</label>
+                <div class="campo-pesquisa">
+                    <span class="icone-busca" aria-hidden="true">⌕</span>
+                    <input type="search" id="termo-pesquisa" placeholder="Ex.: inteligência artificial na educação">
+                    <button class="botao-principal botao-busca" type="button">Pesquisar <span aria-hidden="true">→</span></button>
+                </div>
+                <div class="sugestoes" aria-label="Sugestões de pesquisa">
+                    <span>Tente também:</span>
+                    <button type="button">educação</button>
+                    <button type="button">tecnologia</button>
+                    <button type="button">sustentabilidade</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="container secao-artigos" aria-labelledby="titulo-artigos">
+            <div class="cabecalho-secao">
+                <div>
+                    <p class="texto-acento">Para começar</p>
+                    <h2 id="titulo-artigos">Artigos em destaque</h2>
+                </div>
+                <button class="link-ver-todos" type="button">Ver todos <span aria-hidden="true">→</span></button>
+            </div>
+
+            <div class="grade-artigos">
+                <article class="cartao-artigo">
+                    <div class="cartao-topo"><span class="categoria">Artigo</span><button class="botao-salvar" type="button" aria-label="Salvar artigo">♡</button></div>
+                    <h3>Inteligência artificial na educação: possibilidades e desafios</h3>
+                    <p class="autores">Mariana Costa, João Ribeiro e colaboradores</p>
+                    <div class="cartao-rodape"><span>2024</span><span>·</span><span>Educação</span><button class="link-detalhes" type="button">Detalhes</button></div>
+                </article>
+
+                <article class="cartao-artigo">
+                    <div class="cartao-topo"><span class="categoria categoria-verde">Revisão</span><button class="botao-salvar" type="button" aria-label="Salvar artigo">♡</button></div>
+                    <h3>Tecnologia, inovação e transformação do ensino superior</h3>
+                    <p class="autores">Lucas Almeida e Fernanda Souza</p>
+                    <div class="cartao-rodape"><span>2023</span><span>·</span><span>Tecnologia</span><button class="link-detalhes" type="button">Detalhes</button></div>
+                </article>
+
+                <article class="cartao-artigo">
+                    <div class="cartao-topo"><span class="categoria categoria-laranja">Pesquisa</span><button class="botao-salvar" type="button" aria-label="Salvar artigo">♡</button></div>
+                    <h3>Práticas sustentáveis em ambientes urbanos</h3>
+                    <p class="autores">Ana Beatriz Martins e Paulo Nunes</p>
+                    <div class="cartao-rodape"><span>2022</span><span>·</span><span>Sustentabilidade</span><button class="link-detalhes" type="button">Detalhes</button></div>
+                </article>
+            </div>
+        </section>
+
+        <section id="salvos" class="container secao-salvos" aria-labelledby="titulo-salvos">
+            <div class="cabecalho-secao">
+                <div><p class="texto-acento">Sua coleção</p><h2 id="titulo-salvos">Artigos salvos</h2></div>
+                <span class="contador">0 artigos</span>
+            </div>
+            <div class="estado-vazio">
+                <span class="icone-vazio" aria-hidden="true">♡</span>
+                <div><h3>Sua biblioteca ainda está vazia</h3><p>Quando encontrar algo interessante, salve o artigo para consultar depois.</p></div>
+                <a class="botao-contorno" href="#pesquisa">Explorar artigos</a>
+            </div>
+        </section>
+
+        <section id="sobre" class="container chamada-final" aria-label="Sobre o projeto">
+            <div><p class="texto-acento">Feito para estudar melhor</p><h2>Uma biblioteca organizada começa com uma boa busca.</h2></div>
+            <p>Este projeto conecta uma interface simples a uma fonte pública de artigos acadêmicos para facilitar sua pesquisa.</p>
         </section>
     </main>
+
+    <footer class="rodape"><div class="container rodape-conteudo"><span>Biblioteca Acadêmica</span><span>Projeto Final · 2024</span></div></footer>
 </body>
 </html>
