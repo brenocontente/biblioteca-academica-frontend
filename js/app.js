@@ -40,6 +40,11 @@ function artigoJaSalvo(openAlexId) {
     return artigosSalvos.some((artigo) => artigo.openAlexId === openAlexId);
 }
 
+function obterUrlOpenAlex(openAlexId) {
+    if (openAlexId.startsWith('http')) return openAlexId;
+    return `https://openalex.org/${encodeURIComponent(openAlexId)}`;
+}
+
 function mostrarMensagem(elemento, mensagem, erro = false) {
     elemento.innerHTML = `<div class="mensagem-resultado ${erro ? 'mensagem-erro' : ''}">${escaparHtml(mensagem)}</div>`;
 }
@@ -54,6 +59,7 @@ function criarCardResultado(artigo) {
         <h3>${escaparHtml(artigo.titulo)}</h3>
         <p class="autores">${escaparHtml(artigo.autor)}</p>
         <div class="cartao-rodape"><span>${artigo.anoPublicacao || 'Ano não informado'}</span><span>·</span><span>${escaparHtml(artigo.tema)}</span></div>
+        <a class="link-leitura" href="${escaparHtml(obterUrlOpenAlex(artigo.openAlexId))}" target="_blank" rel="noopener noreferrer">Abrir na OpenAlex ↗</a>
     </article>`;
 }
 
@@ -115,7 +121,7 @@ function renderizarArtigosSalvos() {
 
     listaSalvos.className = 'lista-artigos-salvos';
     listaSalvos.innerHTML = artigosSalvos.map((artigo) => `<article class="item-salvo">
-        <div class="item-salvo-conteudo"><span class="categoria">Artigo salvo</span><h3>${escaparHtml(artigo.titulo)}</h3><p>${escaparHtml(artigo.autor)} · ${artigo.anoPublicacao || 'Ano não informado'}</p></div>
+        <div class="item-salvo-conteudo"><span class="categoria">Artigo salvo</span><h3>${escaparHtml(artigo.titulo)}</h3><p>${escaparHtml(artigo.autor)} · ${artigo.anoPublicacao || 'Ano não informado'}</p><a class="link-leitura" href="${escaparHtml(obterUrlOpenAlex(artigo.openAlexId))}" target="_blank" rel="noopener noreferrer">Abrir na OpenAlex ↗</a></div>
         <div class="item-salvo-acoes"><label class="rotulo-status" for="status-${artigo.id}">Status</label><select id="status-${artigo.id}" class="status-select" data-status-id="${artigo.id}"><option ${artigo.statusLeitura === 'Para ler' ? 'selected' : ''}>Para ler</option><option ${artigo.statusLeitura === 'Lendo' ? 'selected' : ''}>Lendo</option><option ${artigo.statusLeitura === 'Lido' ? 'selected' : ''}>Lido</option></select><button class="botao-excluir" type="button" data-excluir-id="${artigo.id}">Excluir</button></div>
     </article>`).join('');
 }
