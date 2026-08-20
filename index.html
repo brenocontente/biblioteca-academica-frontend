@@ -6,6 +6,7 @@
     <meta name="description" content="Encontre e organize artigos acadêmicos em um só lugar.">
     <title>Biblioteca Acadêmica</title>
     <link rel="stylesheet" href="style.css">
+    <script src="js/app.js" defer></script>
 </head>
 <body>
     <header class="cabecalho">
@@ -53,20 +54,20 @@
                 <p class="texto-ajuda">Busque por tema, palavra-chave ou assunto.</p>
             </div>
 
-            <div class="painel-pesquisa">
+            <form id="form-pesquisa" class="painel-pesquisa">
                 <label for="termo-pesquisa">Pesquisar artigos</label>
                 <div class="campo-pesquisa">
                     <span class="icone-busca" aria-hidden="true">⌕</span>
                     <input type="search" id="termo-pesquisa" placeholder="Ex.: inteligência artificial na educação">
-                    <button class="botao-principal botao-busca" type="button">Pesquisar <span aria-hidden="true">→</span></button>
+                    <button id="botao-pesquisa" class="botao-principal botao-busca" type="submit">Pesquisar <span aria-hidden="true">→</span></button>
                 </div>
                 <div class="sugestoes" aria-label="Sugestões de pesquisa">
                     <span>Tente também:</span>
-                    <button type="button">educação</button>
-                    <button type="button">tecnologia</button>
-                    <button type="button">sustentabilidade</button>
+                    <button type="button" data-query="educação">educação</button>
+                    <button type="button" data-query="tecnologia">tecnologia</button>
+                    <button type="button" data-query="sustentabilidade">sustentabilidade</button>
                 </div>
-            </div>
+            </form>
         </section>
 
         <section class="container secao-artigos" aria-labelledby="titulo-artigos">
@@ -75,10 +76,10 @@
                     <p class="texto-acento">Para começar</p>
                     <h2 id="titulo-artigos">Artigos em destaque</h2>
                 </div>
-                <button class="link-ver-todos" type="button">Ver todos <span aria-hidden="true">→</span></button>
+                <button id="botao-ver-todos" class="link-ver-todos" type="button">Ver todos <span aria-hidden="true">→</span></button>
             </div>
 
-            <div class="grade-artigos">
+            <div id="lista-resultados" class="grade-artigos">
                 <article class="cartao-artigo">
                     <div class="cartao-topo"><span class="categoria">Artigo</span><button class="botao-salvar" type="button" aria-label="Salvar artigo">♡</button></div>
                     <h3>Inteligência artificial na educação: possibilidades e desafios</h3>
@@ -105,9 +106,9 @@
         <section id="salvos" class="container secao-salvos" aria-labelledby="titulo-salvos">
             <div class="cabecalho-secao">
                 <div><p class="texto-acento">Sua coleção</p><h2 id="titulo-salvos">Artigos salvos</h2></div>
-                <span class="contador">0 artigos</span>
+                <span id="contador-salvos" class="contador">0 artigos</span>
             </div>
-            <div class="estado-vazio">
+            <div id="lista-salvos" class="estado-vazio">
                 <span class="icone-vazio" aria-hidden="true">♡</span>
                 <div><h3>Sua biblioteca ainda está vazia</h3><p>Quando encontrar algo interessante, salve o artigo para consultar depois.</p></div>
                 <a class="botao-contorno" href="#pesquisa">Explorar artigos</a>
